@@ -3,10 +3,17 @@ main = "src/index.ts"
 compatibility_date = "2024-05-13"
 compatibility_flags = ["nodejs_compat"]
 
+# Queue binding as producer
 [[queues.producers]]
-queue = "my-queue"
-binding = "MY_QUEUE"
+queue = "messages-queue"
+binding = "MESSAGES_QUEUE"
 
+# Same queue binding as consumer
+[[queues.consumers]]
+queue = "messages-queue"
+binding = "MESSAGES_QUEUE"
+
+# Durable Object
 [durable_objects]
 bindings = [
   { name = "MY_DO_NAMESPACE", class_name = "MyDurableObject" }
